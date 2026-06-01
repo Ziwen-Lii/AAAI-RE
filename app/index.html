@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AAAI-RE Paper Console</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="收起侧边栏" title="收起侧边栏">‹</button>
+      <div class="brand-block">
+        <div class="brand-mark">RE</div>
+        <div>
+          <h1>AAAI-RE</h1>
+          <p>推荐系统论文工作台</p>
+        </div>
+      </div>
+
+      <div class="metric-grid" id="metricGrid"></div>
+
+      <nav class="category-nav" id="categoryNav" aria-label="论文大类"></nav>
+
+      <div class="action-stack">
+        <button class="primary-action" id="addPaperBtn" type="button">新增论文</button>
+        <button id="exportJsonBtn" type="button">导出 JSON</button>
+        <button id="exportMarkdownBtn" type="button">导出 Report Markdown</button>
+        <label class="file-action">
+          导入 JSON
+          <input id="importJsonInput" type="file" accept="application/json,.json">
+        </label>
+        <button class="danger-action" id="resetSeedBtn" type="button">恢复种子库</button>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <header class="workspace-header">
+        <div>
+          <p class="eyebrow">Literature map</p>
+          <h2>三条路线：Traditional Rec · LLM4Rec · VLM Rec</h2>
+        </div>
+        <div class="search-wrap">
+          <input id="searchInput" type="search" placeholder="搜索标题、作者、标签、思路">
+        </div>
+      </header>
+
+      <section class="direction-strip" id="directionStrip"></section>
+
+      <section class="subtopic-row" id="subtopicRow" aria-label="小方向筛选"></section>
+
+      <div class="content-grid">
+        <section class="paper-list" aria-label="论文列表">
+          <div class="list-toolbar">
+            <div>
+              <strong id="resultCount">0 篇</strong>
+              <span id="activeLabel">全部论文</span>
+            </div>
+            <select id="sortSelect" aria-label="排序">
+              <option value="year">按年份</option>
+              <option value="subtopic">按小方向</option>
+              <option value="title">按标题</option>
+            </select>
+          </div>
+          <div id="paperCards" class="paper-cards"></div>
+        </section>
+
+        <aside class="detail-panel" id="detailPanel" aria-label="论文详情"></aside>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="paperDialog" class="paper-dialog">
+    <form method="dialog" id="paperForm">
+      <div class="dialog-head">
+        <div>
+          <p class="eyebrow">Paper editor</p>
+          <h3 id="dialogTitle">新增论文</h3>
+        </div>
+        <button class="ghost-icon" value="cancel" type="submit" aria-label="关闭">×</button>
+      </div>
+      <div class="form-grid">
+        <label>标题<input name="title" required></label>
+        <label>作者<input name="authors"></label>
+        <label>年份<input name="year" type="number" min="1900" max="2100"></label>
+        <label>会议/期刊<input name="venue"></label>
+        <label>一级分类<select name="category" required></select></label>
+        <label>小方向<input name="subtopic" required></label>
+        <label>链接<input name="url" type="url"></label>
+        <label>PDF 链接/本地路径<input name="pdfUrl"></label>
+        <label>DOI<input name="doi"></label>
+        <label>标签<input name="tags" placeholder="survey, graph, baseline"></label>
+      </div>
+      <label class="wide-field">摘要<textarea name="abstract" rows="4"></textarea></label>
+      <label class="wide-field">文章思路<textarea name="idea" rows="4"></textarea></label>
+      <label class="wide-field">和 ours 的关系<textarea name="relation" rows="3"></textarea></label>
+      <label class="wide-field">精读笔记<textarea name="notes" rows="5"></textarea></label>
+      <div class="dialog-actions">
+        <button value="cancel" type="submit">取消</button>
+        <button class="primary-action" id="savePaperBtn" value="default" type="button">保存</button>
+      </div>
+    </form>
+  </dialog>
+
+  <input id="pdfInput" type="file" accept="application/pdf,.pdf" hidden>
+  <script src="../data/papers.seed.js"></script>
+  <script src="../data/pdf-local-index.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

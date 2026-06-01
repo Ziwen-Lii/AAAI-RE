@@ -1,0 +1,28 @@
+.DS_Store
+exports/
+node_modules/
+papers/vlm/vlm_papers_analysis.txt
+
+# Keep the repository publish set small. PDFs are ignored by default,
+# then the 20 selected reading papers below are explicitly allowed.
+*.pdf
+!papers/traditional/01-trad-trustworthy-rs-2024.pdf
+!papers/traditional/05-trad-admm-slim-2020.pdf
+!papers/traditional/19-trad-lightgcn-2020.pdf
+!papers/traditional/23-trad-fairness-survey-2022.pdf
+!papers/llm/24-llm-survey-2305-19860.pdf
+!papers/llm/25-llm-benefit-survey-2023.pdf
+!papers/llm/27-llm-p5-2022.pdf
+!papers/llm/29-llm-tallrec-2023.pdf
+!papers/llm/30-llm-zero-shot-ranker-2023.pdf
+!papers/llm/33-llm-llmrec-graph-2023.pdf
+!papers/llm/35-llm-collm-2023.pdf
+!papers/llm/36-llm-a-llmrec-2024.pdf
+!papers/llm/42-llm-interecagent-2024.pdf
+!papers/llm/44-llm-popularity-bias-2024.pdf
+!papers/vlm/48-vlm-mrs-survey-2025.pdf
+!papers/vlm/55-vlm-lattice-2021.pdf
+!papers/vlm/59-vlm-bm3-2023.pdf
+!papers/vlm/61-vlm-freedom-2023.pdf
+!papers/vlm/63-vlm-vip5-2023.pdf
+!papers/vlm/64-vlm-rec-gpt4v-2024.pdf
